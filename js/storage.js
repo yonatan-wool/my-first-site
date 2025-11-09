@@ -90,4 +90,3 @@ export function insertFavButtonToDB(index)
 export function getSearchData()
 {
     return localStorage.getItem(LOCAL_STORAGE_SEARCH_DATA_KEY);
-}
