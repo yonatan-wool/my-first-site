@@ -22,3 +22,8 @@ async function searchForGifs(searchTerm, limit=12)
         throw error;
     }
 }
+
+async function createHTMLForData(data)
+{
+    
+}
