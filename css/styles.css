@@ -1,0 +1,103 @@
+header
+{
+    /*centering*/
+    text-align: center;
+}
+
+button, .search-input
+{
+    border-radius: 10px;
+}
+
+button:hover
+{
+    transform: scale(1.1);
+}
+
+button#close-modal:hover
+{
+    transform: scale(1);
+    background-color: darkgray;
+}
+
+img
+{
+    max-height: 200px;
+    max-width: 300px;
+}
+
+.gif-grid
+{
+    --max-column: 1;
+    display: grid;
+    /*
+    This line makes sure that the grid has an option to change if there is no space (auto-fill)
+    It makes the max size 1fr which is 1 fraction of the screen (calculated according to screen size)
+    It makes the min size to 250px if there is not enough space for 4 columns (100%/var(--max-column) calculates the space each gif card needs for there to be 4 cards)
+    */
+    grid-template-columns: repeat(auto-fill, minmax(max(200px, 100%/var(--max-column)), 1fr));
+}
+
+.gif-card, .modal
+{
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+    padding: 5px;
+    margin: 10px;
+    opacity: 0.7;
+}
+
+.gif-card-overlay
+{
+    opacity: 0;
+}
+
+.gif-card:hover, .search-input:focus
+{
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.6);
+    transform: scale(1.02);
+    opacity: 1;
+}
+
+.gif-card:hover .gif-card-overlay
+{
+    opacity: 1;
+}
+
+#modal
+{
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    min-width: 300px;
+    min-height: 200px;
+    width: 25%;
+    height: 50%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+#modal img
+{
+    margin: auto auto;
+}
+
+
+/*Media Querries*/
+@media screen and (min-width: 768px) and (max-width: 1023px)
+{
+    .gif-grid
+    {
+        --max-column: 2;
+    }
+}
+
+@media screen and (min-width: 1024px)
+{
+    .gif-grid
+    {
+        --max-column: 4;
+    }
+}
