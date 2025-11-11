@@ -3,6 +3,7 @@ export const FAV_CLASS = "favorite";
 export const ACTIVE_FAV_COLOR = "red";
 export const ACTIVE_BUTTON_CLASS = "active";
 export const FAV_INDEX = -1;
+export const LIMIT_DEFAULT = 12;
 export const LOCAL_STORAGE_FAV_INDEXES_KEY = "favoriteIndexes";
 export const LOCAL_STORAGE_SEARCH_DATA_KEY = "searchData";
 
@@ -17,3 +18,8 @@ export const CARD_INFO_CLASS = "gif-meta";
 
 export const FAV_BUTTON_HTML = "♥";
 export const SHARE_BUTTON_HTML = "↗";
+
+export const API_KEY = 'SeGwitJseiVz3uIIO4BwKnUoN3WP3Ygj';
+export const BASE_URL = 'https://api.giphy.com/v1/gifs';
+export const SEARCH_TYPE = "search"
+export const TRENDING_TYPE = "trending"

@@ -1,10 +1,10 @@
-import {ACTIVE_BUTTON_CLASS, FAV_CLASS, FAV_INDEX, ACTIVE_FAV_COLOR} from "./constants.js";
+import {ACTIVE_BUTTON_CLASS, FAV_CLASS, FAV_INDEX, ACTIVE_FAV_COLOR, CARD_TITLE_CLASS} from "./constants.js";
 
 import {favoriteButtons} from "./dom-elements.js";
 
 import {emptyFoundList, addFavoriteList, showCurrentSearchList} from "./search-engine.js";
 
-import {removeFavButtonFromDB, insertFavButtonToDB} from "./storage.js";
+import {removeFavButtonFromDB, insertFavButtonToDB, alreadyInDB} from "./storage.js";
 
 //This function adds an event to the favorites button. it makes the page display all favorites
 export function searchFavorites(e)
@@ -15,30 +15,37 @@ export function searchFavorites(e)
 }
 
 //This function adds the gifCard to favorites via its favorite button info
-export function addToFav(button)
+export function addToFav(button, forceAddOnInit=false)
 {
     const gifCard = button.closest(".gif-card");
     const index = gifCard.dataset.originalIndex;
+    const title = gifCard.querySelector("."+CARD_TITLE_CLASS).innerHTML;
+    const source = gifCard.querySelector("img").src;
+    const id = gifCard.dataset.id;
     if(button.classList.contains(ACTIVE_BUTTON_CLASS))
     {
         button.classList.remove(ACTIVE_BUTTON_CLASS);
         button.style.color = "";
         gifCard.classList.remove(FAV_CLASS);
         gifCard.style.order = index;
-        removeFavButtonFromDB(index);
+        removeFavButtonFromDB(id);
     }
-    else
+    else if(!alreadyInDB(source) || forceAddOnInit)
     {
         button.classList.add(ACTIVE_BUTTON_CLASS);
         button.style.color = ACTIVE_FAV_COLOR;
         gifCard.classList.add(FAV_CLASS);
         gifCard.style.order = FAV_INDEX;
-        insertFavButtonToDB(index);
+        insertFavButtonToDB(id, title, source);
+    }
+    else
+    {
+        console.error("The object is already in DB");
     }
 }
 
 //This function adds the onclick function to a favorite buttons
-function favOnClick(e)
+export function favOnClick(e)
 {
     e.stopPropagation();
     addToFav(e.target);

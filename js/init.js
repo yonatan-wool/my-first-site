@@ -4,6 +4,7 @@ import * as storage from "./storage.js";
 import { displayAll } from "./search-engine.js";
 import {changeModalImageSource, closeModalFunctionality, closeOnBackgroundClick} from "./modal.js";
 import { searchFormFunctionality } from "./search-engine.js";
+import {CreateTrendingGif} from "./api.js";
 
 
 //This function inits the screen by taking data from storage
@@ -13,6 +14,7 @@ export function storageInit()
     storage.setIndex();
     storage.addToFavFromLocalStorage();
     storage.checkSearchDataStorage();
+    CreateTrendingGif();
 }
 
 //This function runs initializes all event listeners on all objects that need them

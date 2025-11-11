@@ -1,6 +1,9 @@
-import {FAV_CLASS, FAV_TERM} from "./constants.js";
+import {FAV_CLASS} from "./constants.js";
 import {allGifCards, searchInput, searchForm} from "./dom-elements.js";
-import {getSearchData} from "./storage.js";
+import {} from "./storage.js";
+
+//temp?
+import {getGifData, createGifCards} from "./api.js";
 
 let foundList = [];
 
@@ -21,7 +24,7 @@ export function displayAll()
 //this function adds to the foundList all the favorite gifs
 export function addFavoriteList()
 {
-    allGifCards.forEach((gifCard, index) => {
+    allGifCards.forEach((gifCard) => {
         if(gifCard.classList.contains(FAV_CLASS))
         {
             foundList.push(gifCard);
@@ -101,7 +104,7 @@ function searchEngineLogic(searchTermList)
 }
 
 //This function runs all the code for the search engine functionality
-export function searchFormFunctionality(e) {
+export async function searchFormFunctionality(e) {
     e.preventDefault();
 
     const searchTerm = searchInput.value.trim().toLowerCase();
@@ -123,7 +126,7 @@ export function searchFormFunctionality(e) {
     allGifCards.forEach(gifCard => {
         gifCard.style.display = "block";
     });
-
+/*
     if(searchTerm.includes(FAV_TERM))
     {
         addFavoriteList();
@@ -135,5 +138,7 @@ export function searchFormFunctionality(e) {
     searchEngineLogic(searchTermList);
 
     showCurrentSearchList();
-        
+*/
+    foundList = await getGifData(searchTerm);
+    createGifCards(foundList);
 }

@@ -1,13 +1,16 @@
-import {LOCAL_STORAGE_FAV_INDEXES_KEY, LOCAL_STORAGE_SEARCH_DATA_KEY} from "./constants.js";
+import {LOCAL_STORAGE_FAV_INDEXES_KEY, LOCAL_STORAGE_SEARCH_DATA_KEY, FAV_BUTTON_CLASS} from "./constants.js";
 import {allGifCards} from "./dom-elements.js";
 import {addToFav} from "./favorite-functionality.js";
+import { createGifHTMLFromData } from "./html-creator.js";
+
+//localStorage.setItem(LOCAL_STORAGE_FAV_INDEXES_KEY, "[]");
 
 //check if the localStorage is empty
 export function checkFavStorage()
 {
     if (localStorage.getItem(LOCAL_STORAGE_FAV_INDEXES_KEY) === null)
     {
-        localStorage.setItem(LOCAL_STORAGE_FAV_INDEXES_KEY, ",");
+        localStorage.setItem(LOCAL_STORAGE_FAV_INDEXES_KEY, "[]");
     }
 }
 
@@ -23,6 +26,7 @@ export function setIndex()
 }
 
 
+/*
 //This function checks the local storage to add all needed items to the favorites
 export function addToFavFromLocalStorage()
 {
@@ -37,6 +41,18 @@ export function addToFavFromLocalStorage()
                 break;
             }
         }
+    });
+}
+*/
+
+//This function checks the local storage to add all needed items to the favorites
+export function addToFavFromLocalStorage()
+{
+    const localList = JSON.parse(localStorage.getItem(LOCAL_STORAGE_FAV_INDEXES_KEY));
+    localList.forEach(gif => {
+        const gifCard = createGifHTMLFromData(gif.id, gif.title, gif.url);
+        const favBtn = gifCard.querySelector("."+FAV_BUTTON_CLASS);
+        addToFav(favBtn, true);
     });
 }
 
@@ -68,26 +84,31 @@ export function checkSearchDataStorage()
     }
 }
 
-//This function removes a favorite button with the given index from the local storage
-export function removeFavButtonFromDB(index)
+//This function inserts a favorite button with the title and source to the local storage
+export function insertFavButtonToDB(id, title, url)
 {
-    if(localStorage.getItem(LOCAL_STORAGE_FAV_INDEXES_KEY).includes("," + index + ","))
+    if(!alreadyInDB(id))
     {
-        localStorage.setItem(LOCAL_STORAGE_FAV_INDEXES_KEY, localStorage.getItem(LOCAL_STORAGE_FAV_INDEXES_KEY).replace(index + ",", ""));
+        const gif = {id: id, title: title, url: url};
+        let list = JSON.parse(localStorage.getItem(LOCAL_STORAGE_FAV_INDEXES_KEY));
+        list.push(gif);
+        localStorage.setItem(LOCAL_STORAGE_FAV_INDEXES_KEY,  JSON.stringify(list));
     }
 }
 
-//This function inserts a favorite button with the given index to the local storage
-export function insertFavButtonToDB(index)
+//This function removes a favorite button with the given url from the local storage
+export function removeFavButtonFromDB(id)
 {
-    if(!localStorage.getItem(LOCAL_STORAGE_FAV_INDEXES_KEY).includes("," + index + ","))
+    if(alreadyInDB(id))
     {
-        localStorage.setItem(LOCAL_STORAGE_FAV_INDEXES_KEY, localStorage.getItem(LOCAL_STORAGE_FAV_INDEXES_KEY) + index + ",");
+        let list = JSON.parse(localStorage.getItem(LOCAL_STORAGE_FAV_INDEXES_KEY));
+        list = list.filter(gif => gif.id !== id);
+        localStorage.setItem(LOCAL_STORAGE_FAV_INDEXES_KEY,  JSON.stringify(list));
     }
 }
 
-//This function returns the local storage search data
-export function getSearchData()
+//This function returns true if a url exists in the database
+export function alreadyInDB(id)
 {
-    return localStorage.getItem(LOCAL_STORAGE_SEARCH_DATA_KEY);
+    return localStorage.getItem(LOCAL_STORAGE_FAV_INDEXES_KEY).includes(id);
 }
