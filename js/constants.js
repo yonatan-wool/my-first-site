@@ -23,3 +23,4 @@ export const API_KEY = 'SeGwitJseiVz3uIIO4BwKnUoN3WP3Ygj';
 export const BASE_URL = 'https://api.giphy.com/v1/gifs';
 export const SEARCH_TYPE = "search"
 export const TRENDING_TYPE = "trending"
+export const SITE_URL = "http://127.0.0.1:5500/index.html";
